@@ -1,13 +1,24 @@
-# Sweet Symphony v0.9.2
+# Sweet Symphony v0.9.8.4
 
-Static GitHub Pages storefront, Google-authenticated role-based admin pages, browser-only Firebase Firestore checkout, URL-only images, and saved email notification preferences.
+Sweet Symphony is a static cookie storefront with Firestore checkout and Google-authenticated admin pages for products, orders, users, and email preferences. It runs on GitHub Pages.
 
-**Email delivery is NOT enabled in this release.** Recipient preferences are stored for later provider integration. Firestore cannot send emails on its own. No Node.js installation is needed for this release.
+## Setup
 
-Read `SETUP-v0.9.2.md` before publishing. Checkout requires Firebase Anonymous Authentication and the included Firestore rules. **Browser-only checkout can be abused by automated clients; it is not equivalent to a trusted payment/order backend.**
+- Use the existing Firebase project. A fresh setup requires Google and Anonymous sign-in in Firebase Authentication, a super admin account, and the included Firestore rules.
+- No environment variables or build step are required. The browser uses public Firebase settings in `firebase-config.js` and the EmailJS `publicKey`, `serviceId`, `newOrderTemplateId`, and `statusTemplateId` in `emailjs-config.js`.
+- Both EmailJS templates use the connected Gmail service and send to the fixed inbox configured in EmailJS. To switch recipients, update **To Email** in both dashboard templates. If changing senders produces a new Service ID, update `emailjs-config.js` before publishing.
+- Keep private keys, passwords, and Firebase service account files outside the project.
 
+## Deploy and verify
 
-Latest release: v0.9.4. See RELEASE-v0.9.4.md for deployment and diagnostics.
+1. Publish the ZIP contents to the repository’s configured GitHub Pages source, preserving the folder structure.
+2. Open `email-settings.html` as super admin. Enable EmailJS notifications, select **New orders** and **Order status changes**, and save preferences.
+3. Submit a test order, then change its status in Orders. Check the EmailJS activity and Gmail inbox for both alerts.
 
+The EmailJS free plan provides two templates and 200 requests per month. Firestore saves orders and status changes before the website attempts email delivery.
 
-v0.9.5: Published cookies are loaded from Firestore in real time. The shop displays an error when the catalog request fails instead of silently appearing empty. Homepage hero image listener from v0.9.4 is unchanged.
+## v0.9.8.4 changelog
+
+- Configured the public EmailJS settings for Gmail and both Sweet Symphony templates.
+- Updated the version on the Email Settings page and the version on EmailJS-related imports.
+- Both templates returned HTTP 200 in EmailJS dashboard tests with sample data.

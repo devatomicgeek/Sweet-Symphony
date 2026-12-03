@@ -1,9 +1,9 @@
-import {sendEmailNotification,orderEmailParams,emailJSReady} from './emailjs.js?v=0.9.8.3';
-import {getPublicEmailPreferences} from './firebase.js?v=0.9.8.3';
+import {sendEmailNotification,orderEmailParams,emailJSReady} from './emailjs.js?v=0.9.8.4';
+import {getPublicEmailPreferences} from './firebase.js?v=0.9.8.4';
 // Sweet Symphony v0.9.7 - storefront and homepage image reliability
 import {displayImage} from './images.js?v=0.9.7';
 import {defaults,money,escapeHTML as e,placeholder} from './data.js?v=0.9.7';
-import {configured,watchCatalog,submitOrder} from './firebase.js?v=0.9.8.3';
+import {configured,watchCatalog,submitOrder} from './firebase.js?v=0.9.8.4';
 let products=[],cart=JSON.parse(localStorage.getItem('ssCartV07')||'{}'),featureIndex=0;
 const $=id=>document.getElementById(id),img=p=>displayImage(p.imageLink||p.image,placeholder);
 function save(){localStorage.setItem('ssCartV07',JSON.stringify(cart));document.querySelectorAll('.cart-count').forEach(n=>n.textContent=Object.values(cart).reduce((a,b)=>a+b,0))}

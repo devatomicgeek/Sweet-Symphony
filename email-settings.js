@@ -1,5 +1,5 @@
-import {emailJSReady,sendEmailNotification} from './emailjs.js?v=0.9.8.3';
-import {savePublicEmailPreferences} from './firebase.js?v=0.9.8.3';
+import {emailJSReady,sendEmailNotification} from './emailjs.js?v=0.9.8.4';
+import {savePublicEmailPreferences} from './firebase.js?v=0.9.8.4';
 import {configured,loginGoogle,completeGoogleRedirect,logout,onAuth,getMyRole,getEmailSettings,saveEmailSettings} from './firebase.js';
 const $=id=>document.getElementById(id);
 $('google-sign-in').onclick=async()=>{try{await loginGoogle()}catch(e){$('login-message').textContent=e.message}};

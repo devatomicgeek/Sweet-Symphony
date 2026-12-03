@@ -1,5 +1,5 @@
-import {sendEmailNotification,emailJSReady} from './emailjs.js?v=0.9.8.3';
-import {getPublicEmailPreferences} from './firebase.js?v=0.9.8.3';
+import {sendEmailNotification,emailJSReady} from './emailjs.js?v=0.9.8.4';
+import {getPublicEmailPreferences} from './firebase.js?v=0.9.8.4';
 import {configured,loginGoogle,completeGoogleRedirect,logout,onAuth,getMyRole,getOrders,setOrderStatus,setOrderArchived} from './firebase.js';
 import {money,escapeHTML as escape} from './data.js';
 const $=id=>document.getElementById(id);

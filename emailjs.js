@@ -1,4 +1,4 @@
-import {emailJSConfig as c} from './emailjs-config.js?v=0.9.8.3';
+import {emailJSConfig as c} from './emailjs-config.js?v=0.9.8.4';
 const valid = x => typeof x === 'string' && !!x.trim() && !x.startsWith('REPLACE_WITH_');
 export function emailJSReady(type='new_order') {return [c.publicKey,c.serviceId,type==='status_change'?c.statusTemplateId:c.newOrderTemplateId].every(valid);}
 export async function sendEmailNotification(type, params) {
