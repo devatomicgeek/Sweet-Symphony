@@ -14,9 +14,33 @@ function render(){
   $('show-active').setAttribute('aria-pressed',String(!archived));
   $('show-archived').setAttribute('aria-pressed',String(archived));
   const visible=orders.filter(o=>(o.archived===true)===archived);
-  $('admin-orders').innerHTML=visible.length?visible.map(o=>`<article class="order-item"><div class="order-details"><strong>${escape(o.orderNumber||o.id)}</strong> · ${money(o.total)}<br><small>${escape(o.customer?.name||'')} · ${escape(o.customer?.email||'')} · ${escape(o.customer?.phone||'')}</small><p>${(o.items||[]).map(i=>`${escape(i.name)} × ${Number(i.quantity)||0}`).join(' · ')}</p><p>${escape(o.customer?.notes||'')}</p></div><div class="order-actions"><label>Status<select data-order="${escape(o.id)}" ${archived?'disabled':''}>${['Pending','Confirmed','Preparing','Ready','Completed','Cancelled'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></label><button type="button" class="btn secondary" data-archive="${escape(o.id)}" data-action="${archived?'restore':'archive'}">${archived?'RESTORE':'ARCHIVE'}</button></div></article>`).join(''):`<p>No ${archived?'archived':'active'} orders.</p>`;
+  $('admin-orders').innerHTML=visible.length
+    ? visible.map(order=>renderOrder(order,archived)).join('')
+    : `<p>No ${archived?'archived':'active'} orders.</p>`;
   $('order-status').textContent=`${visible.length} ${archived?'archived':'active'} order(s) shown · ${orders.length} loaded (latest 100)`;
 }
+function renderOrder(order, archived) {
+  const reference=escape(order.orderNumber||order.id);
+  const id=escape(order.id);
+  const contact=[order.customer?.name,order.customer?.email,order.customer?.phone]
+    .filter(Boolean).map(escape).join(' · ');
+  const items=(order.items||[]).map(item=>`<li>${escape(item.name)} × ${Number(item.quantity)||0}</li>`).join('');
+  const notes=order.customer?.notes;
+  const statuses=['Pending','Confirmed','Preparing','Ready','Completed','Cancelled'];
+  return `<article class="order-item">
+    <div class="order-details">
+      <div class="order-heading"><h3>${reference}</h3><strong class="order-total">${money(order.total)}</strong></div>
+      ${contact?`<p class="order-contact">${contact}</p>`:''}
+      ${items?`<ul class="order-lines">${items}</ul>`:''}
+      ${notes?`<p class="order-notes"><strong>Notes</strong> ${escape(notes)}</p>`:''}
+    </div>
+    <div class="order-actions">
+      <label>Status<select aria-label="Status for ${reference}" data-order="${id}" ${archived?'disabled':''}>${statuses.map(status=>`<option ${status===order.status?'selected':''}>${status}</option>`).join('')}</select></label>
+      <button type="button" class="btn secondary" data-archive="${id}" data-action="${archived?'restore':'archive'}">${archived?'RESTORE':'ARCHIVE'}</button>
+    </div>
+  </article>`;
+}
+
 async function refresh(){ $('order-status').textContent='Loading orders…';try{orders=await getOrders();render()}catch(err){$('order-status').textContent=err.message}}
 $('refresh-orders').addEventListener('click',refresh);
 $('show-active').addEventListener('click',()=>{view='active';render()});

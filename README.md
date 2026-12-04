@@ -1,4 +1,4 @@
-# Sweet Symphony v0.9.9
+# Sweet Symphony v0.9.10
 
 Sweet Symphony is a static cookie shop hosted on GitHub Pages. Firebase Firestore stores orders and lets staff update their status. EmailJS sends store alerts and customer confirmations.
 
@@ -15,6 +15,12 @@ No environment variables or build step are required. This project uses the publi
 A tracking link acts like a key. Anyone who has the full link can view that order's number and status. The tracking record contains no customer details, and Firestore disallows listing the tracking collection. Staff status changes update the order and tracking record together.
 
 EmailJS delivery is best-effort and the checkout page also provides the tracking link. With both alerts enabled, each order normally uses two requests of the free plan's 200 monthly requests. Browser-based EmailJS accepts client-supplied values, including the confirmation recipient, and cannot independently prove the submission came from a completed checkout.
+
+## v0.9.10 changelog
+
+- Added individual ivory order cards with burgundy borders and prominent references and totals. Status and archive controls sit below the details on smaller screens.
+- Made the tracking page more compact, with a prominent status badge, a bold order number and nearby refresh controls.
+- For an existing v0.9.9 deployment, publish the site files using the existing GitHub Pages setup. Firebase rules and EmailJS settings from v0.9.9 are already compatible.
 
 ## v0.9.9 changelog
 

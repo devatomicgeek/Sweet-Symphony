@@ -5,7 +5,7 @@ const details = document.getElementById('tracking-details');
 const refresh = document.getElementById('tracking-refresh');
 const token = location.hash.slice(1);
 
-async function showStatus() {
+async function showStatus(announceUpdate = false) {
   refresh.disabled = true;
   details.hidden = true;
   message.textContent = 'Checking your order…';
@@ -18,7 +18,7 @@ async function showStatus() {
     document.getElementById('tracking-number').textContent = order.orderNumber;
     document.getElementById('tracking-status').textContent = order.status;
     details.hidden = false;
-    message.textContent = 'Order status updated.';
+    message.textContent = announceUpdate ? 'Order status updated.' : '';
   } catch {
     message.textContent = 'Order status is temporarily unavailable. Please try again.';
   } finally {
@@ -28,7 +28,7 @@ async function showStatus() {
 
 if (/^[a-f0-9]{48}$/.test(token)) {
   refresh.hidden = false;
-  refresh.addEventListener('click', showStatus);
+  refresh.addEventListener('click', () => showStatus(true));
   showStatus();
 } else {
   message.textContent = 'Open the full tracking link from your Sweet Symphony confirmation email.';

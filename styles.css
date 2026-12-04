@@ -110,3 +110,128 @@ h1{font-size:clamp(40px,6vw,80px)}h2{font-size:clamp(30px,4vw,54px)}h3{font-size
 
 /* v0.9.8 order archive controls */
 .order-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px}.order-actions{display:flex;align-items:flex-end;flex-direction:column;gap:12px;min-width:145px}.order-actions label{display:flex;flex-direction:column;gap:7px}.order-details{min-width:0;overflow-wrap:anywhere}.order-actions .btn{white-space:nowrap}@media(max-width:650px){.order-actions{align-items:flex-start;width:100%}.order-item{gap:16px}}
+
+/* Staff order cards */
+#admin-orders {
+  display: grid;
+  gap: 14px;
+}
+#admin-orders .order-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(132px, auto);
+  align-items: start;
+  gap: 20px;
+  background: #fffaf0;
+  border: 1px solid var(--wine);
+  border-radius: 16px;
+  padding: clamp(14px, 2.4vw, 22px);
+}
+.order-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.order-heading h3 {
+  margin: 0;
+  font: inherit;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+.order-total {
+  font-weight: 800;
+}
+#admin-orders .order-contact,
+#admin-orders .order-notes {
+  margin: 8px 0 0;
+}
+.order-lines {
+  margin: 10px 0 0;
+  padding-left: 1.15rem;
+  font-size: .875rem;
+}
+#admin-orders .order-notes {
+  padding: 8px 10px;
+  background: #f8e8c5;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+#admin-orders .order-actions {
+  width: auto;
+  min-width: 0;
+  gap: 10px;
+}
+#admin-orders .order-actions label {
+  margin: 0;
+  width: 100%;
+}
+
+/* Customer tracking */
+.tracking-header,
+.tracking-main {
+  max-width: 520px;
+}
+.tracking-header {
+  padding-block: 16px 10px;
+}
+.tracking-header .admin-brand img {
+  width: 92px;
+}
+.tracking-main {
+  padding-block: 6px 30px;
+}
+.tracking-main h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  line-height: 1.05;
+}
+.tracking-card {
+  padding: clamp(16px, 4vw, 24px);
+  background: #fffaf0;
+  border: 1px solid var(--wine);
+  border-radius: 16px;
+}
+.tracking-card dl {
+  margin: 0 0 14px;
+}
+.tracking-card dt {
+  font-size: .82rem;
+  font-weight: 700;
+}
+.tracking-card dd {
+  margin: 4px 0 0;
+}
+.tracking-card dd + dt {
+  margin-top: 12px;
+}
+.tracking-status {
+  display: inline-block;
+  padding: 5px 12px;
+  background: var(--wine);
+  color: #fff3d6;
+  border-radius: 999px;
+  font-size: 1.15rem;
+}
+.tracking-number {
+  overflow-wrap: anywhere;
+}
+#tracking-message {
+  margin: 0 0 10px;
+}
+#tracking-message:empty {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  #admin-orders .order-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  #admin-orders .order-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+  #admin-orders .order-actions label {
+    width: auto;
+  }
+}
