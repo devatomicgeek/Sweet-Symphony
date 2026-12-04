@@ -1,0 +1,26 @@
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#FAEDCF" style="background:#FAEDCF;color:#352326;font-family:Arial,sans-serif">
+  <tr>
+    <td align="center" style="padding:24px 12px">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#FFFFFF" style="max-width:560px;background:#FFFFFF;border:1px solid #E8D6B9">
+        <tr>
+          <td bgcolor="#78182A" style="background:#78182A;color:#FFF3D6;padding:24px">
+            <p style="margin:0 0 8px;font:bold 18px Georgia,serif">Sweet Symphony</p>
+            <h1 style="margin:0;font:bold 28px Georgia,serif">We received your order</h1>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:24px">
+            <p style="margin:0;color:#78182A;font-weight:bold">Order number</p>
+            <p style="margin:4px 0 16px;font-size:22px;font-weight:bold;overflow-wrap:anywhere">{{order_number}}</p>
+            <p style="padding:12px;background:#FFF3D6"><strong>Status</strong> {{order_status}}<br><strong>Total</strong> {{order_total}}</p>
+            <h2 style="font:bold 20px Georgia,serif;color:#78182A">Order summary</h2>
+            <div style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6">{{order_items}}</div>
+            <p>We’ll contact you to confirm meet-up and payment arrangements.</p>
+            <p style="margin:24px 0 16px"><a href="https://devatomicgeek.github.io/Sweet-Symphony/track.html#{{tracking_token}}" style="display:inline-block;background:#78182A;color:#FFF3D6;padding:12px 18px;text-decoration:none;font-weight:bold">Track my order</a></p>
+            <p style="font-size:13px">Keep this link private. It opens the latest status for this order.</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>

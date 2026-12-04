@@ -128,8 +128,18 @@ export async function setOrderArchived(id, archived) {
   if (!configured) throw new Error('Firebase not configured.');
   await fs.updateDoc(fs.doc(db, 'orders', id), { archived });
 }
-export async function setOrderStatus(id, status) {
-  await fs.updateDoc(fs.doc(db, 'orders', id), { status });
+export async function setOrderStatus(id, status, trackingToken) {
+  const batch = fs.writeBatch(db);
+  batch.update(fs.doc(db, 'orders', id), {status});
+  if (trackingToken) batch.update(fs.doc(db, 'orderTracking', trackingToken), {status});
+  await batch.commit();
+}
+
+export async function readOrderTracking(token) {
+  if (!configured) throw Error('Order tracking is temporarily unavailable.');
+  if (!/^[a-f0-9]{48}$/.test(token)) return null;
+  const snapshot = await fs.getDocFromServer(fs.doc(db, 'orderTracking', token));
+  return snapshot.exists() ? snapshot.data() : null;
 }
 // Browser-only checkout: Firebase anonymous identity, Firestore rules recalculate totals.
 // Reference date is based on Philippine time (Asia/Manila), not the visitor's device timezone.
@@ -171,18 +181,23 @@ export async function submitOrder(payload) {
   // A rare collision will fail safely rather than replacing a previous order.
   const orderNumber = makeOrderReference();
   const orderRef = fs.doc(db, 'orders', orderNumber);
+  const trackingToken = Array.from(crypto.getRandomValues(new Uint8Array(24)),
+    byte => byte.toString(16).padStart(2, '0')).join('');
+  const batch = fs.writeBatch(db);
+  batch.set(orderRef, {
+    customer: payload.customer, items, total, status:'Pending', orderNumber,
+    ownerUid:user.uid, consent:true, createdAt:fs.serverTimestamp(), trackingToken
+  });
+  batch.set(fs.doc(db, 'orderTracking', trackingToken), {orderNumber, status:'Pending'});
   try {
-    await fs.setDoc(orderRef, {
-      customer: payload.customer, items, total, status:'Pending', orderNumber,
-      ownerUid:user.uid, consent:true, createdAt:fs.serverTimestamp()
-    });
+    await batch.commit();
   } catch (error) {
     if (error?.code === 'permission-denied') {
       throw new Error('Order could not be saved. Please retry. If the issue continues, contact Sweet Symphony.');
     }
     throw error;
   }
-  return {orderNumber, id:orderRef.id, total};
+  return {orderNumber, id:orderRef.id, total, items, trackingToken};
 }
 // Only super admins can change notification configuration.
 export async function getEmailSettings() {

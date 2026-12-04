@@ -1,6 +1,4 @@
-import {sendEmailNotification,emailJSReady} from './emailjs.js?v=0.9.8.4';
-import {getPublicEmailPreferences} from './firebase.js?v=0.9.8.4';
-import {configured,loginGoogle,completeGoogleRedirect,logout,onAuth,getMyRole,getOrders,setOrderStatus,setOrderArchived} from './firebase.js';
+import {configured,loginGoogle,completeGoogleRedirect,logout,onAuth,getMyRole,getOrders,setOrderStatus,setOrderArchived} from './firebase.js?v=0.9.9';
 import {money,escapeHTML as escape} from './data.js';
 const $=id=>document.getElementById(id);
 let orders=[], view='active';
@@ -23,12 +21,7 @@ async function refresh(){ $('order-status').textContent='Loading orders…';try{
 $('refresh-orders').addEventListener('click',refresh);
 $('show-active').addEventListener('click',()=>{view='active';render()});
 $('show-archived').addEventListener('click',()=>{view='archived';render()});
-document.addEventListener('change',async ev=>{const select=ev.target;if(!select.matches('select[data-order]'))return;select.disabled=true;try{await setOrderStatus(select.dataset.order,select.value);const order=orders.find(o=>o.id===select.dataset.order);if(order)order.status=select.value;$('order-status').textContent='Order status saved.';
-if(order && emailJSReady('status_change')) {
- try {const prefs=await getPublicEmailPreferences();if(prefs.enabled&&(prefs.events||[]).includes('status_change')){
- await sendEmailNotification('status_change',{order_number:order.orderNumber||order.id,order_status:select.value,customer_name:order.customer?.name||'',customer_email:order.customer?.email||'',order_total:`PHP ${Number(order.total||0).toFixed(2)}`});
- $('order-status').textContent='Order status saved; notification sent.';
- }}catch(emailError){console.warn('Status saved but email failed:',emailError);$('order-status').textContent='Order status saved, but email notification failed.';}
-}}catch(err){$('order-status').textContent=err.message;await refresh()}finally{select.disabled=false}});
+document.addEventListener('change',async ev=>{const select=ev.target;if(!select.matches('select[data-order]'))return;select.disabled=true;try{const order=orders.find(o=>o.id===select.dataset.order);await setOrderStatus(select.dataset.order,select.value,order?.trackingToken);if(order)order.status=select.value;$('order-status').textContent='Order status saved.';
+}catch(err){$('order-status').textContent=err.message;await refresh()}finally{select.disabled=false}});
 document.addEventListener('click',async ev=>{const button=ev.target.closest('button[data-archive]');if(!button)return;const id=button.dataset.archive;const archived=button.dataset.action==='archive';const order=orders.find(o=>o.id===id);if(!order)return;const verb=archived?'Archive':'Restore';if(!window.confirm(`${verb} order ${order.orderNumber||id}? ${archived?'It will be hidden from active orders but kept in Firestore.':'It will return to active orders.'}`))return;button.disabled=true;try{await setOrderArchived(id,archived);order.archived=archived;render();$('order-status').textContent=`Order ${archived?'archived':'restored'} successfully.`}catch(err){button.disabled=false;$('order-status').textContent=`${verb} failed: ${err.message}`}});
 if(!configured)showLogin('Firebase not configured.');else onAuth(async user=>{if(!user)return showLogin();try{const role=await getMyRole();if(['super_admin','order_manager'].includes(role)){showPanel(role);await refresh()}else showLogin('No order access. Your Firebase UID: '+user.uid)}catch(err){showLogin('Permission check failed: '+err.message)}});

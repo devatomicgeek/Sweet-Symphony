@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Track my order | Sweet Symphony</title>
+  <link rel="stylesheet" href="styles.css?v=0.9.9">
+</head>
+<body>
+  <header class="wrap admin-header">
+    <a class="admin-brand" href="index.html"><img src="assets/logo.svg" alt="Sweet Symphony"></a>
+  </header>
+  <main class="wrap admin-main">
+    <h1>Track my order</h1>
+    <section class="admin-card" aria-label="Order details">
+      <p id="tracking-message" role="status">Checking your order…</p>
+      <div id="tracking-details" hidden>
+        <dl>
+          <dt>Order number</dt>
+          <dd id="tracking-number"></dd>
+          <dt>Current status</dt>
+          <dd><strong id="tracking-status"></strong></dd>
+        </dl>
+      </div>
+      <button id="tracking-refresh" type="button" class="btn secondary" hidden>Refresh status</button>
+    </section>
+  </main>
+  <script type="module" src="track.js?v=0.9.9"></script>
+</body>
+</html>

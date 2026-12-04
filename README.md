@@ -1,24 +1,23 @@
-# Sweet Symphony v0.9.8.4
+# Sweet Symphony v0.9.9
 
-Sweet Symphony is a static cookie storefront with Firestore checkout and Google-authenticated admin pages for products, orders, users, and email preferences. It runs on GitHub Pages.
+Sweet Symphony is a static cookie shop hosted on GitHub Pages. Firebase Firestore stores orders and lets staff update their status. EmailJS sends store alerts and customer confirmations.
 
-## Setup
+## Setup and deployment
 
-- Use the existing Firebase project. A fresh setup requires Google and Anonymous sign-in in Firebase Authentication, a super admin account, and the included Firestore rules.
-- No environment variables or build step are required. The browser uses public Firebase settings in `firebase-config.js` and the EmailJS `publicKey`, `serviceId`, `newOrderTemplateId`, and `statusTemplateId` in `emailjs-config.js`.
-- Both EmailJS templates use the connected Gmail service and send to the fixed inbox configured in EmailJS. To switch recipients, update **To Email** in both dashboard templates. If changing senders produces a new Service ID, update `emailjs-config.js` before publishing.
-- Keep private keys, passwords, and Firebase service account files outside the project.
+No environment variables or build step are required. This project uses the public settings in `firebase-config.js` and `emailjs-config.js`. Keep passwords and private keys out of the website and ZIP. For a fresh Firebase project, enable Anonymous and Google sign-in and provision a super admin.
 
-## Deploy and verify
+1. Publish the included `firestore.rules` in the existing Firebase project's **Firestore Database → Rules** before deploying the website. The rules support checkout and status updates from v0.9.8.4 while the website is being updated.
+2. Publish the ZIP contents to the configured GitHub Pages source. Confirm checkout shows a **Track my order** link. Orders placed before this release retain their staff workflow and have no tracking link.
+3. In EmailJS, edit the existing second template (ID `sweet_order_status`) and name it **Sweet Symphony Customer Confirmation**. Replace its content using `emailjs-customer-confirmation.html.txt` in the Code Editor. Set the subject to `Sweet Symphony | We received order {{order_number}}`, **To Email** to `{{confirmation_recipient}}`, and **From Name** to Sweet Symphony. Use the default sender and leave Reply To, CC and BCC blank. Keep the store's New Order template pointed at its fixed inbox. Consider enabling the template setting **Do not save private data** for the customer confirmation so tracking links and recipients are omitted from the EmailJS history.
+4. In the deployed **Email Preferences** page, enable EmailJS and select **New orders** and **Customer confirmations**, then save. Keep customer confirmations disabled until the second template is configured.
+5. Place two test orders with inboxes you control. Verify each confirmation has its own link, each link opens in a signed-out browser and shows its own reference and Pending status, changing one order to Ready leaves the other Pending, and invalid links show no order. Confirm both store alerts arrive.
 
-1. Publish the ZIP contents to the repository’s configured GitHub Pages source, preserving the folder structure.
-2. Open `email-settings.html` as super admin. Enable EmailJS notifications, select **New orders** and **Order status changes**, and save preferences.
-3. Submit a test order, then change its status in Orders. Check the EmailJS activity and Gmail inbox for both alerts.
+A tracking link acts like a key. Anyone who has the full link can view that order's number and status. The tracking record contains no customer details, and Firestore disallows listing the tracking collection. Staff status changes update the order and tracking record together.
 
-The EmailJS free plan provides two templates and 200 requests per month. Firestore saves orders and status changes before the website attempts email delivery.
+EmailJS delivery is best-effort and the checkout page also provides the tracking link. With both alerts enabled, each order normally uses two requests of the free plan's 200 monthly requests. Browser-based EmailJS accepts client-supplied values, including the confirmation recipient, and cannot independently prove the submission came from a completed checkout.
 
-## v0.9.8.4 changelog
+## v0.9.9 changelog
 
-- Configured the public EmailJS settings for Gmail and both Sweet Symphony templates.
-- Updated the version on the Email Settings page and the version on EmailJS-related imports.
-- Both templates returned HTTP 200 in EmailJS dashboard tests with sample data.
+- Added a private tracking link and a branded customer confirmation template with the order number, current status, items, and total.
+- Kept the store's new-order alert and replaced the optional status-change email with the customer confirmation setting.
+- Kept staff status updates for existing orders and added atomic updates for new tracking records.
